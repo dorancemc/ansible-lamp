@@ -1,0 +1,75 @@
+---
+- name: Update package cache
+  ansible.builtin.dnf:
+    update_cache: yes
+
+- name: Install EPEL repository from official source
+  ansible.builtin.dnf:
+    name: epel-release
+    state: present
+
+- name: Install Remi repository for PHP 8.4
+  ansible.builtin.dnf:
+    name: https://rpms.remirepo.net/enterprise/remi-release-9.rpm
+    disable_gpg_check: true
+    state: present
+
+- name: Enable PHP 8.4 repository
+  ansible.builtin.dnf:
+    name: dnf-utils
+    state: present
+
+- name: Enable PHP 8.4 module
+  ansible.builtin.command: dnf module enable php:remi-8.4 -y
+  changed_when: false
+
+- name: Install Apache packages
+  ansible.builtin.dnf:
+    name:
+      - httpd
+      - mod_ssl
+      - openssl
+    state: present
+
+- name: Install MariaDB packages
+  ansible.builtin.dnf:
+    name:
+      - mariadb-server
+      - mariadb
+      - python3-PyMySQL
+    state: present
+
+- name: Install PHP 8.4 and extensions
+  ansible.builtin.dnf:
+    name:
+      - php
+      - php-cli
+      - php-common
+      - php-fpm
+      - php-mysqlnd
+      - php-xml
+      - php-json
+      - php-mbstring
+      - php-gd
+      - php-curl
+      - php-zip
+      - php-opcache
+    state: present
+
+- name: Start and enable Apache service
+  ansible.builtin.systemd_service:
+    name: httpd
+    state: started
+    enabled: true
+
+- name: Start and enable MariaDB service
+  ansible.builtin.systemd_service:
+    name: mariadb
+    state: started
+    enabled: true
+
+- name: Start and enable PHP-FPM service
+  ansible.builtin.systemd_service:
+    name: php-fpm
+    state: started
+    enabled: true 

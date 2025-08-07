@@ -1,0 +1,11 @@
+---
+
+galaxy_info:
+  author: Dorancé Martinez
+  role_name: lamp
+  description: Ansible role to install and configure Apache, MariaDB, and PHP 8.4 on AlmaLinux 9
+  license: Apache-2.0
+  min_ansible_version: "2.1"
+
+  galaxy_tags: []
+dependencies: []

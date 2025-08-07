@@ -1,0 +1,26 @@
+---
+# MariaDB Configuration
+lamp_mariadb_root_password: "{{ vault_mariadb_root_password | default('changeme') }}"
+lamp_mariadb_database_name: webapp
+lamp_mariadb_user: webapp
+lamp_mariadb_password: "{{ vault_mariadb_password | default('webapp123') }}"
+
+# Web Configuration
+lamp_web_root: /var/www/html
+lamp_web_domain: "{{ ansible_hostname }}"
+
+# PHP Configuration
+lamp_php_memory_limit: 256M
+lamp_php_max_execution_time: 300
+lamp_php_upload_max_filesize: 64M
+lamp_php_post_max_size: 64M
+lamp_php_max_input_vars: 3000
+lamp_php_display_errors: Off
+lamp_php_log_errors: On
+lamp_php_error_log: /var/log/php_errors.log
+
+# Apache Configuration
+lamp_apache_server_name: "{{ ansible_hostname }}"
+lamp_apache_document_root: "{{ lamp_web_root }}"
+lamp_apache_ssl_cert: /etc/pki/tls/certs/localhost.crt
+lamp_apache_ssl_key: /etc/pki/tls/private/localhost.key
